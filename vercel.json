@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "VedaShield-AI-main/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "VedaShield-AI-main/dist"
+      }
+    },
+    {
+      "src": "VedaShield-AI-main/api/server.ts",
+      "use": "@vercel/node"
+    }
+  ],
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/VedaShield-AI-main/api/server" },
+    { "source": "/(.*)", "destination": "/VedaShield-AI-main/index.html" }
+  ]
+}
