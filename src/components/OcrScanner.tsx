@@ -264,7 +264,7 @@ export default function OcrScanner({ onIngredientsExtracted, onBrandNameExtracte
             </div>
             {/* Guide frame overlay */}
             <div className="absolute inset-8 border border-white/40 border-dashed rounded-lg pointer-events-none flex items-center justify-center">
-              <span className="text-[10px] font-semibold text-white/70 bg-slate-900/60 px-2 py-0.5 rounded-md backdrop-blur-xs">
+              <span className="text-[10px] font-semibold text-white bg-slate-900/85 px-2.5 py-1 rounded-md">
                 Keep medicine flat in frame
               </span>
             </div>
@@ -284,7 +284,7 @@ export default function OcrScanner({ onIngredientsExtracted, onBrandNameExtracte
                   referrerPolicy="no-referrer"
                 />
                 {isScanning && (
-                  <div className="absolute inset-0 bg-[#2D3332]/20 flex flex-col items-center justify-center gap-3 backdrop-blur-xs">
+                  <div className="absolute inset-0 bg-[#2D3332]/45 flex flex-col items-center justify-center gap-3">
                     <div className="relative w-12 h-12">
                       <div className="absolute inset-0 rounded-full border-4 border-[#4F6D6D]/20"></div>
                       <div className="absolute inset-0 rounded-full border-4 border-t-[#4F6D6D] animate-spin"></div>

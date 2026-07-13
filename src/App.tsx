@@ -104,7 +104,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-[#FDFCF9] text-[#2D3332]">
       {/* Top Header Navigation */}
-      <header className="sticky top-0 z-40 bg-[#FDFCF9]/90 backdrop-blur-md border-b border-[#E8E4D9]" id="app-header-nav">
+      <header className="sticky top-0 z-40 bg-[#FDFCF9] border-b border-[#E8E4D9]" id="app-header-nav">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
             <div className="flex items-center gap-3">
@@ -134,7 +134,9 @@ export default function App() {
               <div className="flex items-center gap-3 bg-[#E8EEDC] px-4 py-2 rounded-xl border border-[#E8E4D9]">
                 <div className="text-right hidden sm:block">
                   <p className="text-[10px] font-bold text-[#4F6D6D] uppercase tracking-wider">Active Patient</p>
-                  <p className="text-xs font-semibold text-[#2D3332]">{patientProfile.relation} • {patientProfile.age} Yrs • {patientProfile.chronicConditions.length > 0 ? patientProfile.chronicConditions[0].split(' ')[0] : 'None'}</p>
+                  <p className="text-xs font-semibold text-[#2D3332]">
+                    {patientProfile.relation} • {patientProfile.age} Yrs • {patientProfile.chronicConditions.length > 0 ? patientProfile.chronicConditions[0].split(' ')[0] : 'None'}
+                  </p>
                 </div>
                 <div className="w-8 h-8 bg-white rounded-full border border-[#4F6D6D] flex items-center justify-center text-[#4F6D6D] font-extrabold text-xs uppercase shadow-2xs">
                   {patientProfile.relation ? patientProfile.relation[0] : 'P'}
@@ -148,8 +150,6 @@ export default function App() {
       {/* Hero Visual Block */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <div className="relative overflow-hidden bg-white border border-[#E8E4D9] rounded-[2rem] p-6 sm:p-8 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#4F6D6D]/5 rounded-full blur-3xl pointer-events-none"></div>
-          <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-[#E8EEDC]/20 rounded-full blur-2xl pointer-events-none"></div>
 
           <div className="space-y-3 max-w-2xl z-10">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#E8EEDC] border border-[#4F6D6D]/10 rounded-full text-[#4F6D6D] text-[10px] font-bold uppercase tracking-wider">

@@ -61,8 +61,18 @@ export default function OnboardingTour({ onTourComplete, forceStart = false }: O
 
   // Check if first-time user
   useEffect(() => {
-    const hasSeenTour = localStorage.getItem("vedashield_onboarding_seen");
-    if (!hasSeenTour || forceStart) {
+    let hasSeenTour = "false";
+    try {
+      hasSeenTour = localStorage.getItem("vedashield_onboarding_seen") || "false";
+    } catch (e) {
+      console.warn("localStorage is blocked or restricted in this environment. Defaulting tour seen to true.", e);
+      hasSeenTour = "true";
+    }
+
+    if (forceStart) {
+      setIsOpen(true);
+      setCurrentStep(0);
+    } else if (hasSeenTour !== "true") {
       setIsOpen(true);
       setCurrentStep(0);
     }
@@ -231,7 +241,11 @@ export default function OnboardingTour({ onTourComplete, forceStart = false }: O
   };
 
   const completeTour = () => {
-    localStorage.setItem("vedashield_onboarding_seen", "true");
+    try {
+      localStorage.setItem("vedashield_onboarding_seen", "true");
+    } catch (e) {
+      console.warn("Could not write to localStorage in sandboxed iframe", e);
+    }
     setIsOpen(false);
     if (onTourComplete) onTourComplete();
   };
@@ -242,13 +256,17 @@ export default function OnboardingTour({ onTourComplete, forceStart = false }: O
 
   return (
     <div className="relative" style={{ zIndex: 9999 }}>
-      {/* Dimmed Overlay */}
-      <div className="fixed inset-0 bg-[#2D3332]/40 backdrop-blur-[1px] transition-opacity duration-300 z-40 pointer-events-auto" />
+      {/* Dimmed Overlay with quick dismiss */}
+      <div 
+        onClick={completeTour}
+        className="fixed inset-0 bg-[#2D3332]/40 transition-opacity duration-300 z-40 pointer-events-auto cursor-pointer" 
+        title="Click anywhere to exit tour"
+      />
 
       {/* Target Highlight Ring */}
       {coords && (
         <div
-          className="absolute border-4 border-[#4F6D6D] rounded-[2rem] pointer-events-none transition-all duration-300 z-40 shadow-[0_0_0_9999px_rgba(45,51,50,0.35)]"
+          className="absolute border-4 border-[#4F6D6D] rounded-[2rem] pointer-events-none transition-all duration-300 z-50 ring-4 ring-amber-400/80 ring-offset-2 ring-offset-[#FDFCF9] shadow-[0_0_40px_rgba(79,109,109,0.45)] bg-[#4F6D6D]/5 animate-pulse"
           style={{
             top: `${coords.top - 8}px`,
             left: `${coords.left - 8}px`,
