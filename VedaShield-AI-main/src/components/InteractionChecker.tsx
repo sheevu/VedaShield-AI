@@ -222,39 +222,39 @@ Disclaimer: ${result.disclaimer}`;
     switch (severity?.toLowerCase()) {
       case "severe":
         return {
-          bg: "bg-[#FDFCF9] border-[#F2E8CF] text-[#92400E]",
-          badgeBg: "bg-[#92400E] text-white font-extrabold",
-          iconColor: "text-[#92400E]",
-          accentColor: "border-l-4 border-l-[#92400E]",
-          title: "ASURAKSHIT / HIGH DANGER",
-          desc: "Consult your doctor urgently before combining these medicines. Do not stop suddenly, but seek clinical advice immediately.",
+          bg: "bg-red-50 border-red-200 text-red-900",
+          badgeBg: "bg-red-650 text-white font-extrabold",
+          iconColor: "text-red-700",
+          accentColor: "border-l-4 border-l-red-600",
+          title: "असुरक्षित / अत्यधिक खतरा (ASURAKSHIT / HIGH DANGER)",
+          desc: "इन दवाओं को एक साथ लेने से पहले तुरंत अपने डॉक्टर से संपर्क करें। बिना डॉक्टर की सलाह के खुराक न बदलें, पर शीघ्र ही चिकित्सीय परामर्श लें। (Consult your doctor urgently before combining these medicines.)",
         };
       case "moderate":
         return {
-          bg: "bg-[#FEF3C7] border-[#FBBF24] text-[#92400E]",
-          badgeBg: "bg-[#FBBF24] text-[#92400E] font-extrabold",
-          iconColor: "text-[#92400E]",
-          accentColor: "border-l-4 border-l-[#FBBF24]",
-          title: "SAAVDHAN / PRECAUTION REQUIRED",
-          desc: "Usually requires careful monitoring, dosage separation, or clinical adjustments. Ask your doctor about correct schedules.",
+          bg: "bg-amber-50 border-amber-200 text-amber-900",
+          badgeBg: "bg-amber-600 text-white font-extrabold",
+          iconColor: "text-amber-700",
+          accentColor: "border-l-4 border-l-amber-500",
+          title: "सावधान / चिकित्सीय देखरेख आवश्यक (SAAVDHAN / PRECAUTION REQUIRED)",
+          desc: "आमतौर पर खुराक में बदलाव या समय के अंतराल की आवश्यकता होती है। सही समय और शेड्यूल जानने के लिए डॉक्टर से पूछें। (Requires monitoring or scheduling adjustments.)",
         };
       case "low":
         return {
-          bg: "bg-[#F1F3ED] border-[#E8E4D9] text-[#2D3332]",
-          badgeBg: "bg-[#4F6D6D] text-white font-extrabold",
-          iconColor: "text-[#4F6D6D]",
-          accentColor: "border-l-4 border-l-[#4F6D6D]",
-          title: "DHYAAN DEIN / MONITOR SYMPTOMS",
-          desc: "Interaction is typically minor. Keep standard track of general fatigue, digestion, or dizziness.",
+          bg: "bg-natural-accent/50 border-natural-accent-border text-natural-text",
+          badgeBg: "bg-natural-primary text-white font-extrabold",
+          iconColor: "text-natural-primary",
+          accentColor: "border-l-4 border-l-natural-primary",
+          title: "ध्यान दें / सामान्य निगरानी रखें (DHYAAN DEIN / MONITOR SYMPTOMS)",
+          desc: "रिएक्शन आमतौर पर मामूली होता है। सामान्य थकान, अपच या चक्कर आने जैसे लक्षणों पर हल्की नज़र रखें। (Interaction is typically minor. Monitor general symptoms.)",
         };
       default:
         return {
-          bg: "bg-[#F1F3ED] border-[#E8E4D9] text-[#2D3332]",
-          badgeBg: "bg-[#4F6D6D] text-white font-extrabold",
-          iconColor: "text-[#4F6D6D]",
-          accentColor: "border-l-4 border-l-[#4F6D6D]",
-          title: "SURAKSHIT / NO SEVERE CLINICAL INTERACTION",
-          desc: "No significant adverse interaction found between these generic salts. However, always consult your physician for confirmation.",
+          bg: "bg-natural-accent/30 border-natural-border text-natural-text",
+          badgeBg: "bg-natural-primary text-white font-extrabold",
+          iconColor: "text-natural-primary",
+          accentColor: "border-l-4 border-l-natural-primary",
+          title: "सुरक्षित / कोई गंभीर रिएक्शन नहीं (NO SEVERE CLINICAL INTERACTION)",
+          desc: "दवाओं के बीच कोई प्रतिकूल आपसी रिएक्शन नहीं पाया गया है। फिर भी, हमेशा अपने डॉक्टर से इसकी पुष्टि करें। (No significant adverse interaction found between these generic salts.)",
         };
     }
   };
@@ -262,30 +262,30 @@ Disclaimer: ${result.disclaimer}`;
   const severityStyle = result ? getSeverityStyle(result.severity) : null;
 
   return (
-    <div className="bg-white rounded-[2rem] border border-[#E8E4D9] p-6 shadow-xs space-y-6" id="interaction-checker-root">
+    <div className="bg-white rounded-[2rem] border border-natural-border p-6 shadow-xs space-y-6" id="interaction-checker-root">
       <div className="flex items-center gap-3">
-        <div className="p-2 bg-[#4F6D6D] text-white rounded-xl shadow-2xs">
+        <div className="p-2 bg-natural-primary text-white rounded-xl shadow-2xs">
           <ShieldCheck className="w-5 h-5" />
         </div>
         <div>
-          <h2 className="text-lg font-bold text-[#2D3332] font-display">3. Drug Interaction Safe-Check</h2>
-          <p className="text-xs text-[#8A8E8C]">Enter generic salt/chemical names or use the OCR extracts from step 2.</p>
+          <h2 className="text-lg font-bold text-natural-text font-display">3. दवा पारस्परिक क्रिया चेक <span className="text-sm font-semibold text-natural-primary font-sans">/ Drug Interaction Checker</span></h2>
+          <p className="text-xs text-natural-muted">जेनेरिक सॉल्ट/केमिकल का नाम डालें या स्टेप 2 के स्कैन का उपयोग करें। (Enter generic salts to evaluate safety.)</p>
         </div>
       </div>
 
       <form onSubmit={handleCheckInteraction} className="space-y-4" id="interaction-checker-form">
         <div className="grid md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-[11px] font-bold text-[#555E5C] mb-1.5 uppercase tracking-wider">
-              Medicine 1 (Generic salt/brand)
+            <label className="block text-[11px] font-bold text-natural-muted mb-1.5 uppercase tracking-wider">
+              दवा 1 (Medicine 1 - Generic salt/brand)
             </label>
             <div className="flex gap-2">
               <input
                 type="text"
                 value={drugA}
                 onChange={(e) => setDrugA(e.target.value)}
-                placeholder="E.g. Aspirin, Combiflam, Telmisartan..."
-                className="flex-1 px-4 py-2.5 text-sm rounded-xl border border-[#E8E4D9] bg-[#F9F8F4] focus:outline-hidden focus:ring-2 focus:ring-[#4F6D6D]/15 focus:border-[#4F6D6D] text-[#2D3332]"
+                placeholder="जैसे: Aspirin, Combiflam, Telma..."
+                className="flex-1 px-4 py-2.5 text-sm rounded-xl border border-natural-border bg-natural-light focus:outline-hidden focus:ring-2 focus:ring-natural-primary/15 focus:border-natural-primary text-natural-text"
                 required
                 id="drug-a-input"
               />
@@ -297,16 +297,16 @@ Disclaimer: ${result.disclaimer}`;
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-[#555E5C] mb-1.5 uppercase tracking-wider">
-              Medicine 2 (Generic salt/brand)
+            <label className="block text-[11px] font-bold text-natural-muted mb-1.5 uppercase tracking-wider">
+              दवा 2 (Medicine 2 - Generic salt/brand)
             </label>
             <div className="flex gap-2">
               <input
                 type="text"
                 value={drugB}
                 onChange={(e) => setDrugB(e.target.value)}
-                placeholder="E.g. Ibuprofen, Paracetamol, Atorvastatin..."
-                className="flex-1 px-4 py-2.5 text-sm rounded-xl border border-[#E8E4D9] bg-[#F9F8F4] focus:outline-hidden focus:ring-2 focus:ring-[#4F6D6D]/15 focus:border-[#4F6D6D] text-[#2D3332]"
+                placeholder="जैसे: Ibuprofen, Paracetamol, Atorvastatin..."
+                className="flex-1 px-4 py-2.5 text-sm rounded-xl border border-natural-border bg-natural-light focus:outline-hidden focus:ring-2 focus:ring-natural-primary/15 focus:border-natural-primary text-natural-text"
                 required
                 id="drug-b-input"
               />
@@ -322,16 +322,16 @@ Disclaimer: ${result.disclaimer}`;
           type="submit"
           disabled={loading}
           id="run-interaction-check-btn"
-          className="w-full flex items-center justify-center gap-2 py-3 bg-[#2D3332] hover:bg-opacity-95 text-white text-xs font-bold rounded-xl shadow-xs transition-colors disabled:bg-slate-300"
+          className="w-full flex items-center justify-center gap-2 py-3 bg-natural-primary hover:bg-natural-primary-hover text-white text-xs font-bold rounded-xl shadow-xs transition-colors disabled:bg-slate-300 cursor-pointer"
         >
           {loading ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin text-[#E8EEDC]" />
-              Checking VedaShield Safety Matrix...
+              <Loader2 className="w-4 h-4 animate-spin text-natural-accent" />
+              सुरक्षा मैट्रिक्स की जांच हो रही है (Checking Safety Matrix...)
             </>
           ) : (
             <>
-              Check Safety Interaction <ArrowRight className="w-4 h-4" />
+              सुरक्षा जांच शुरू करें (Check Safety Interaction) <ArrowRight className="w-4 h-4" />
             </>
           )}
         </button>
@@ -346,42 +346,42 @@ Disclaimer: ${result.disclaimer}`;
 
       {/* Safety Report Output Card */}
       {result && severityStyle && (
-        <div className="border border-[#E8E4D9] rounded-[2rem] overflow-hidden shadow-xs bg-white" id="safety-report-card">
+        <div className="border border-natural-border rounded-[2rem] overflow-hidden shadow-xs bg-white" id="safety-report-card">
           {/* Header Severity Banner */}
-          <div className={`p-6 border-b border-[#E8E4D9] ${severityStyle.bg} ${severityStyle.accentColor} flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4`}>
+          <div className={`p-6 border-b border-natural-border ${severityStyle.bg} ${severityStyle.accentColor} flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4`}>
             <div>
               <div className="flex items-center gap-2">
                 <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider uppercase ${severityStyle.badgeBg}`}>
                   {result.severity}
                 </span>
-                <span className="text-[10px] font-bold text-[#8A8E8C] font-mono">VedaShield Index</span>
+                <span className="text-[10px] font-bold text-natural-muted font-mono">VedaShield Index</span>
               </div>
-              <h3 className="text-sm font-black text-[#2D3332] mt-2 font-display">
+              <h3 className="text-sm font-black text-natural-text mt-2 font-display">
                 {severityStyle.title}
               </h3>
-              <p className="text-xs text-[#555E5C] mt-1 leading-relaxed max-w-xl">
+              <p className="text-xs text-natural-muted mt-1 leading-relaxed max-w-xl">
                 {severityStyle.desc}
               </p>
             </div>
             {result.clinical_description_used && (
-              <div className="bg-white/80 p-3.5 rounded-xl border border-[#E8E4D9] max-w-xs text-[10px] text-[#555E5C] italic">
-                <span className="font-bold text-[#2D3332] block not-italic mb-0.5 uppercase tracking-wider text-[8px]">Clinical Fact (DrugBank):</span>
+              <div className="bg-white/80 p-3.5 rounded-xl border border-natural-border max-w-xs text-[10px] text-natural-muted italic">
+                <span className="font-bold text-natural-text block not-italic mb-0.5 uppercase tracking-wider text-[8px]">Clinical Fact (DrugBank):</span>
                 {result.clinical_description_used}
               </div>
             )}
           </div>
 
           {/* Hinglish Translation Section */}
-          <div className="p-6 space-y-5 bg-[#F9F8F4]/50">
+          <div className="p-6 space-y-5 bg-natural-light/35">
             <div className="space-y-2">
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#4F6D6D] flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-[#4F6D6D]" /> Patient Translation (Hinglish Summary)
+              <span className="text-[10px] font-extrabold uppercase tracking-widest text-natural-primary flex items-center gap-1">
+                <Sparkles className="w-3.5 h-3.5 text-natural-primary" /> मरीज सरल भाषा अनुवाद (Hinglish Care Summary)
               </span>
-              <h4 className="text-xs font-bold text-[#555E5C]">
-                Care Report for your <span className="text-[#4F6D6D] font-bold">{patientProfile.relation}</span> ({patientProfile.age} yrs old)
+              <h4 className="text-xs font-bold text-natural-muted">
+                आपके/आपकी <span className="text-natural-primary font-bold">{patientProfile.relation}</span> ({patientProfile.age} वर्ष) के लिए सुरक्षा रिपोर्ट:
               </h4>
-              <div className="bg-white border border-[#E8E4D9] rounded-[2rem] p-6 shadow-2xs">
-                <p className="text-sm text-[#2D3332] leading-relaxed font-sans font-medium italic">
+              <div className="bg-white border border-natural-border rounded-[2rem] p-6 shadow-2xs">
+                <p className="text-sm text-natural-text leading-relaxed font-sans font-medium italic">
                   "{result.patient_friendly_explanation}"
                 </p>
               </div>
@@ -389,11 +389,11 @@ Disclaimer: ${result.disclaimer}`;
 
             {/* Doctor Discussion Checklist */}
             <div className="space-y-3">
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#8A8E8C] flex items-center gap-1">
-                <HelpCircle className="w-3.5 h-3.5 text-[#8A8E8C]" /> Doctor Discussion Guide (Clinic Check-list)
+              <span className="text-[10px] font-extrabold uppercase tracking-widest text-natural-muted flex items-center gap-1">
+                <HelpCircle className="w-3.5 h-3.5 text-natural-muted" /> डॉक्टर से पूछने योग्य बातें (Doctor Discussion Guide)
               </span>
-              <p className="text-xs text-[#8A8E8C]">
-                Screenshot or check these off during your visit with your family doctor:
+              <p className="text-xs text-natural-muted">
+                डॉक्टर से चेकअप के दौरान मोबाइल पर इन बातों पर टिक करें या इन्हें पूछें (Check off during visit):
               </p>
               
               <div className="space-y-2">
@@ -406,58 +406,58 @@ Disclaimer: ${result.disclaimer}`;
                         onClick={() => toggleCheckPoint(idx)}
                         className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${
                           isChecked
-                            ? "bg-[#E8EEDC]/40 border-[#4F6D6D]/30 text-[#8A8E8C]"
-                            : "bg-white border-[#E8E4D9] hover:bg-[#F9F8F4] text-[#2D3332]"
+                            ? "bg-natural-accent/40 border-natural-primary/30 text-natural-muted"
+                            : "bg-white border-natural-border hover:bg-natural-light text-natural-text"
                         }`}
                       >
                         <div className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 transition-all ${
                           isChecked
-                            ? "bg-[#4F6D6D] border-[#4F6D6D] text-white"
-                            : "border-[#E8E4D9] bg-white"
+                            ? "bg-natural-primary border-natural-primary text-white"
+                            : "border-natural-border bg-white"
                         }`}>
                           {isChecked && <Check className="w-3.5 h-3.5" />}
                         </div>
-                        <span className={`text-xs ${isChecked ? "line-through text-[#8A8E8C]" : "font-semibold"}`}>
+                        <span className={`text-xs ${isChecked ? "line-through text-natural-muted" : "font-semibold"}`}>
                           {point}
                         </span>
                       </div>
                     );
                   })
                 ) : (
-                  <p className="text-xs text-[#8A8E8C] italic">No specific questions recommended.</p>
+                  <p className="text-xs text-natural-muted italic">No specific questions recommended.</p>
                 )}
               </div>
             </div>
 
             {/* Action Bar */}
-            <div className="flex flex-wrap gap-2.5 pt-4 border-t border-[#E8E4D9]">
+            <div className="flex flex-wrap gap-2.5 pt-4 border-t border-natural-border">
               <button
                 onClick={handleShareWhatsApp}
-                className="flex items-center gap-1.5 px-5 py-2.5 bg-[#4F6D6D] hover:bg-opacity-95 text-white text-xs font-bold rounded-xl shadow-2xs transition-colors"
+                className="flex items-center gap-1.5 px-5 py-2.5 bg-natural-primary hover:bg-natural-primary-hover text-white text-xs font-bold rounded-xl shadow-2xs transition-colors cursor-pointer"
                 id="share-whatsapp-btn"
               >
-                <Share2 className="w-3.5 h-3.5" /> Share report on WhatsApp
+                <Share2 className="w-3.5 h-3.5" /> व्हाट्सएप पर शेयर करें (WhatsApp Share)
               </button>
               <button
                 onClick={handleCopyToClipboard}
-                className="flex items-center gap-1.5 px-4 py-2.5 bg-[#F9F8F4] border border-[#E8E4D9] hover:bg-[#F1F3ED] text-[#2D3332] text-xs font-bold rounded-xl transition-colors"
+                className="flex items-center gap-1.5 px-4 py-2.5 bg-natural-light border border-natural-border hover:bg-natural-accent text-natural-text text-xs font-bold rounded-xl transition-colors cursor-pointer"
                 id="copy-report-btn"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-[#4F6D6D]" /> : <Copy className="w-3.5 h-3.5 text-[#4F6D6D]" />}
-                {copied ? "Copied!" : "Copy Full Report"}
+                {copied ? <Check className="w-3.5 h-3.5 text-natural-primary" /> : <Copy className="w-3.5 h-3.5 text-natural-primary" />}
+                {copied ? "Copied!" : "रिपोर्ट कॉपी करें (Copy Report)"}
               </button>
               <button
                 onClick={() => window.print()}
-                className="flex items-center gap-1.5 px-4 py-2.5 bg-[#F9F8F4] border border-[#E8E4D9] hover:bg-[#F1F3ED] text-[#2D3332] text-xs font-bold rounded-xl transition-colors"
+                className="flex items-center gap-1.5 px-4 py-2.5 bg-natural-light border border-natural-border hover:bg-natural-accent text-natural-text text-xs font-bold rounded-xl transition-colors cursor-pointer"
                 id="print-report-btn"
               >
-                <Printer className="w-3.5 h-3.5 text-[#4F6D6D]" /> Print Safety Card
+                <Printer className="w-3.5 h-3.5 text-natural-primary" /> प्रिंट सेफ्टी कार्ड (Print Safety Card)
               </button>
             </div>
 
             {/* Disclaimer */}
-            <div className="bg-[#F1F3ED] p-4 rounded-xl border border-[#E8E4D9] text-[10px] text-[#8A8E8C] leading-normal" id="report-disclaimer">
-              <span className="font-bold text-[#555E5C] uppercase block mb-1">Disclaimer / Chetaawni</span>
+            <div className="bg-natural-light border border-natural-border p-4 rounded-xl text-[10px] text-natural-muted leading-normal" id="report-disclaimer">
+              <span className="font-bold text-natural-muted uppercase block mb-1">चेतावनी / Disclaimer</span>
               {result.disclaimer}
             </div>
           </div>

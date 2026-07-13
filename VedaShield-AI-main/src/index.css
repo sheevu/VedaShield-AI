@@ -5,13 +5,17 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: "Outfit", "Inter", sans-serif;
   
-  --color-natural-bg: #FDFCF9;
-  --color-natural-text: #2D3332;
-  --color-natural-primary: #4F6D6D;
-  --color-natural-accent: #E8EEDC;
-  --color-natural-border: #E8E4D9;
-  --color-natural-muted: #8A8E8C;
-  --color-natural-light: #F9F8F4;
+  --color-natural-bg: #FAF9F6;             /* Premium warm warm-ivory background */
+  --color-natural-text: #1F2624;           /* Soft charcoal dark text */
+  --color-natural-primary: #0D5C5A;        /* Warm rich deep emerald/teal */
+  --color-natural-primary-hover: #074341;  /* Deeper shade for hover interaction */
+  --color-natural-accent: #EFF5EB;         /* Refreshing minty herbal green tint */
+  --color-natural-accent-border: #C8DEC2;  /* Premium sage-mint border */
+  --color-natural-border: #E6E2D8;         /* Elegant warm bone-ivory border */
+  --color-natural-muted: #6E7875;          /* Neutral dark-grey secondary text */
+  --color-natural-light: #F4F2EB;          /* Light beige-bone fill for secondary elements */
+  --color-natural-gold: #B45309;           /* Beautiful Indian marigold-gold/saffron */
+  --color-natural-gold-light: #FFFBEB;     /* Soft warm gold background tint */
 }
 
 body {

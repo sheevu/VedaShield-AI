@@ -309,7 +309,7 @@ app.post("/api/interaction", async (req, res) => {
 
     const relation = patient_profile?.relation || (patient_profile?.Gender ? `${patient_profile.Gender === "Male" ? "Father/Grandfather" : "Mother/Grandmother"}` : "Family Member");
     const age = patient_profile?.age || patient_profile?.Age || "N/A";
-    const chronic_conditions = patient_profile?.chronicConditions?.join(", ") || patient_profile?.ChronicConditions?.join(", ") || "None";
+    const chronic_conditions = patient_profile?.chronicConditions?.join(", ") || patient_profile?.chronic_conditions?.join(", ") || patient_profile?.ChronicConditions?.join(", ") || "None";
 
     const systemInstruction = `You are the Severity Reasoning & Patient Communication Layer for VedaShield. Your job is to translate complex, clinical drug-interaction data returned from the DrugBank Clinical API into a highly readable, empathetic, and plain-language report for Indian families (the "Sandwich Generation").
 
@@ -479,4 +479,8 @@ async function startServer() {
   });
 }
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+export default app;

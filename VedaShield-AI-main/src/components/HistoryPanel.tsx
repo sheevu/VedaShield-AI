@@ -71,15 +71,15 @@ export default function HistoryPanel({ onLoadItem, triggerRefresh }: HistoryPane
   };
 
   return (
-    <div className="bg-white rounded-[2rem] border border-[#E8E4D9] p-6 shadow-xs space-y-4" id="history-panel-root">
+    <div className="bg-white rounded-[2rem] border border-natural-border p-6 shadow-xs space-y-4" id="history-panel-root">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 bg-[#E8EEDC] text-[#4F6D6D] rounded-xl">
+          <div className="p-2 bg-natural-accent text-natural-primary rounded-xl">
             <Clock className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-sm font-black text-[#2D3332] font-display">Recent Medicine Scans</h2>
-            <p className="text-[10px] text-[#8A8E8C] font-semibold">Your last 5 safety reports at a glance</p>
+            <h2 className="text-sm font-black text-natural-text font-display">हालिया दवा स्कैन <span className="text-[11px] font-semibold text-natural-primary font-sans">/ Recent Scans</span></h2>
+            <p className="text-[10px] text-natural-muted font-semibold">आपके पिछले 5 सुरक्षा चेक (Your last 5 safety reports)</p>
           </div>
         </div>
 
@@ -87,20 +87,20 @@ export default function HistoryPanel({ onLoadItem, triggerRefresh }: HistoryPane
         <div className="flex items-center gap-2">
           {syncStatus === "synced" && (
             <span 
-              className="inline-flex items-center gap-1 text-[9px] font-extrabold text-[#4F6D6D] bg-[#E8EEDC] px-2 py-0.5 rounded-full border border-[#4F6D6D]/15 cursor-pointer"
+              className="inline-flex items-center gap-1 text-[9px] font-extrabold text-natural-primary bg-natural-accent px-2 py-0.5 rounded-full border border-natural-accent-border cursor-pointer"
               onClick={() => setShowDbGuide(!showDbGuide)}
               title="Cloud Synchronization via Supabase is fully active. Click to view table setup guide."
             >
-              <Cloud className="w-3 h-3 text-[#4F6D6D]" /> Supabase Active
+              <Cloud className="w-3 h-3 text-natural-primary" /> Supabase Active
             </span>
           )}
           {syncStatus === "local" && (
             <span 
-              className="inline-flex items-center gap-1 text-[9px] font-extrabold text-[#8A8E8C] bg-[#F9F8F4] px-2 py-0.5 rounded-full border border-[#E8E4D9] cursor-pointer hover:border-[#4F6D6D]/30 transition-all"
+              className="inline-flex items-center gap-1 text-[9px] font-extrabold text-natural-muted bg-natural-light px-2 py-0.5 rounded-full border border-natural-border cursor-pointer hover:border-natural-primary/30 transition-all"
               onClick={() => setShowDbGuide(!showDbGuide)}
               title="Storing reports inside secure LocalStorage. Setup Supabase for automatic cloud backups! Click to learn how."
             >
-              <CloudOff className="w-3 h-3 text-[#8A8E8C]" /> Local Storage (Click to sync)
+              <CloudOff className="w-3 h-3 text-natural-muted" /> Local Storage (Click to sync)
             </span>
           )}
           {syncStatus === "error" && (
@@ -116,7 +116,7 @@ export default function HistoryPanel({ onLoadItem, triggerRefresh }: HistoryPane
           {history.length > 0 && (
             <button
               onClick={handleClearHistory}
-              className="p-1.5 text-[#8A8E8C] hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+              className="p-1.5 text-natural-muted hover:text-red-650 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
               title="Clear Local History"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -127,17 +127,17 @@ export default function HistoryPanel({ onLoadItem, triggerRefresh }: HistoryPane
 
       {/* Database Schema Setup Guide (Collapsible) */}
       {showDbGuide && (
-        <div className="bg-[#F9F8F4] border border-[#E8E4D9] rounded-2xl p-4 text-xs text-[#555E5C] space-y-2 animate-fade-in">
-          <p className="font-bold text-[#2D3332] flex items-center gap-1">
-            <Shield className="w-3.5 h-3.5 text-[#4F6D6D]" /> How to enable Supabase Cloud Sync
+        <div className="bg-natural-light border border-natural-border rounded-2xl p-4 text-xs text-natural-muted space-y-2 animate-fade-in">
+          <p className="font-bold text-natural-text flex items-center gap-1">
+            <Shield className="w-3.5 h-3.5 text-natural-primary" /> How to enable Supabase Cloud Sync
           </p>
           <p className="text-[11px] leading-relaxed">
-            1. Configure <strong>VITE_SUPABASE_URL</strong> and <strong>VITE_SUPABASE_ANON_KEY</strong> environment variables inside your workspace secrets.
+            1. Configure <strong>VITE_SUPABASE_URL</strong> and <strong>VITE_SUPABASE_ANON_KEY</strong> environment variables inside your secrets.
           </p>
           <p className="text-[11px] leading-relaxed">
-            2. Run this SQL query inside your <strong>Supabase SQL Editor</strong> to construct the target table structure:
+            2. Run this SQL query inside your <strong>Supabase SQL Editor</strong>:
           </p>
-          <pre className="p-2.5 bg-[#2D3332] text-[#E8EEDC] rounded-lg text-[9px] font-mono overflow-x-auto whitespace-pre">
+          <pre className="p-2.5 bg-[#2D3332] text-natural-accent rounded-lg text-[9px] font-mono overflow-x-auto whitespace-pre">
 {`create table if not exists public.vedashield_reports (
   id text primary key,
   timestamp timestamp with time zone default timezone('utc'::text, now()) not null,
@@ -152,7 +152,7 @@ export default function HistoryPanel({ onLoadItem, triggerRefresh }: HistoryPane
           </pre>
           <button 
             onClick={() => setShowDbGuide(false)}
-            className="text-[10px] font-bold text-[#4F6D6D] underline block pt-1"
+            className="text-[10px] font-bold text-natural-primary underline block pt-1 cursor-pointer"
           >
             Got it, hide guide
           </button>
@@ -161,9 +161,9 @@ export default function HistoryPanel({ onLoadItem, triggerRefresh }: HistoryPane
 
       {/* History List */}
       {history.length === 0 ? (
-        <div className="border border-dashed border-[#E8E4D9] rounded-2xl p-6 text-center">
-          <p className="text-xs text-[#8A8E8C] italic">No medication scans saved yet.</p>
-          <p className="text-[11px] text-[#8A8E8C] mt-1">Run an interaction check above or choose a household risk to begin.</p>
+        <div className="border border-dashed border-natural-border rounded-2xl p-6 text-center">
+          <p className="text-xs text-natural-muted italic">अभी तक कोई दवा स्कैन नहीं की गई है। (No medication scans saved yet.)</p>
+          <p className="text-[11px] text-natural-muted mt-1">सुरक्षा जांच शुरू करें या नीचे दिए गए आम जोखिम वाले कॉम्बिनेशन चुनें।</p>
         </div>
       ) : (
         <div className="space-y-2.5">
@@ -178,30 +178,30 @@ export default function HistoryPanel({ onLoadItem, triggerRefresh }: HistoryPane
               <div
                 key={item.id}
                 onClick={() => onLoadItem(item)}
-                className="group border border-[#E8E4D9] rounded-xl p-3.5 bg-[#FDFCF9] hover:bg-[#F9F8F4] transition-all cursor-pointer flex justify-between items-center gap-4 hover:border-[#4F6D6D]/40"
+                className="group border border-natural-border rounded-xl p-3.5 bg-white hover:bg-natural-light transition-all cursor-pointer flex justify-between items-center gap-4 hover:border-natural-primary/40"
               >
                 <div className="space-y-1 text-left min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h4 className="text-xs font-bold text-[#2D3332] truncate">
+                    <h4 className="text-xs font-bold text-natural-text truncate">
                       {item.drugA} + {item.drugB}
                     </h4>
                     <span className={`text-[8px] font-extrabold px-1.5 py-0.5 rounded-md border uppercase shrink-0 ${getSeverityBadgeClass(item.result.severity)}`}>
                       {item.result.severity}
                     </span>
                   </div>
-                  <p className="text-[10px] text-[#555E5C] font-medium">
-                    Checked for: <strong className="text-[#4F6D6D]">{item.patientProfile.relation}</strong> ({item.patientProfile.age} yrs)
+                  <p className="text-[10px] text-natural-muted font-medium">
+                    मरीज (Checked for): <strong className="text-natural-primary">{item.patientProfile.relation}</strong> ({item.patientProfile.age} Yrs)
                   </p>
-                  <p className="text-[8px] text-[#8A8E8C] font-mono flex items-center gap-1">
-                    Checked on {date}
+                  <p className="text-[8px] text-natural-muted font-mono flex items-center gap-1">
+                    जांच का समय: {date}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-1 shrink-0">
-                  <span className="text-[9px] font-bold text-[#4F6D6D] opacity-0 group-hover:opacity-100 transition-opacity">
-                    Load Check
+                  <span className="text-[9px] font-bold text-natural-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                    लोड करें (Load check)
                   </span>
-                  <ArrowRight className="w-4 h-4 text-[#8A8E8C] group-hover:text-[#4F6D6D] group-hover:translate-x-0.5 transition-all" />
+                  <ArrowRight className="w-4 h-4 text-natural-muted group-hover:text-natural-primary group-hover:translate-x-0.5 transition-all" />
                 </div>
               </div>
             );

@@ -241,7 +241,7 @@ export default function OnboardingTour({ onTourComplete, forceStart = false }: O
   const activeStep = TOUR_STEPS[currentStep];
 
   return (
-    <div className="relative" style={{ zIndex: 9999 }}>
+    <div className="absolute top-0 left-0 w-full" style={{ zIndex: 9999 }}>
       {/* Dimmed Overlay */}
       <div className="fixed inset-0 bg-[#2D3332]/40 backdrop-blur-[1px] transition-opacity duration-300 z-40 pointer-events-auto" />
 

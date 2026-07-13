@@ -66,15 +66,15 @@ export default function DrugLookupPanel({ onApplyDrug }: DrugLookupPanelProps) {
   };
 
   return (
-    <div className="bg-white rounded-[2rem] border border-[#E8E4D9] p-6 shadow-xs space-y-6" id="drug-lookup-panel-root">
+    <div className="bg-white rounded-[2rem] border border-natural-border p-6 shadow-xs space-y-6" id="drug-lookup-panel-root">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="p-2 bg-[#4F6D6D] text-white rounded-xl shadow-2xs">
+        <div className="p-2 bg-natural-primary text-white rounded-xl shadow-2xs">
           <BookOpen className="w-5 h-5" />
         </div>
         <div>
-          <h2 className="text-lg font-bold text-[#2D3332] font-display">4. Manual Drug Info Lookup</h2>
-          <p className="text-xs text-[#8A8E8C]">Can't scan the medicine strip? Look up the brand or salt composition with live Google Search.</p>
+          <h2 className="text-lg font-bold text-natural-text font-display">4. दवा की सीधी खोज <span className="text-sm font-semibold text-natural-primary font-sans">/ Manual Drug Lookup</span></h2>
+          <p className="text-xs text-natural-muted">दवा का नाम या सॉल्ट की जानकारी गूगल सर्च द्वारा प्राप्त करें। (Look up composition with live Google Search.)</p>
         </div>
       </div>
 
@@ -85,11 +85,11 @@ export default function DrugLookupPanel({ onApplyDrug }: DrugLookupPanelProps) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="E.g., Montair FX, Augmentin, Liv 52, Telma 40..."
-            className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-[#E8E4D9] bg-[#F9F8F4] focus:outline-hidden focus:ring-2 focus:ring-[#4F6D6D]/15 focus:border-[#4F6D6D] text-[#2D3332]"
+            placeholder="जैसे: Montair FX, Augmentin, Liv 52, Telma 40..."
+            className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-natural-border bg-natural-light focus:outline-hidden focus:ring-2 focus:ring-natural-primary/15 focus:border-natural-primary text-natural-text"
             id="drug-lookup-input"
           />
-          <Search className="w-4 h-4 text-[#8A8E8C] absolute left-3 top-3.5" />
+          <Search className="w-4 h-4 text-natural-muted absolute left-3 top-3.5" />
         </div>
         
         {/* Voice dictation fallback */}
@@ -110,10 +110,10 @@ export default function DrugLookupPanel({ onApplyDrug }: DrugLookupPanelProps) {
         <button
           type="submit"
           disabled={loading || !query.trim()}
-          className="px-5 bg-[#2D3332] hover:bg-opacity-95 text-white text-xs font-bold rounded-xl transition-all shadow-2xs flex items-center gap-1.5 disabled:opacity-50"
+          className="px-5 bg-natural-primary hover:bg-natural-primary-hover text-white text-xs font-bold rounded-xl transition-all shadow-2xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
           id="drug-lookup-submit-btn"
         >
-          {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin text-white" /> : "Search"}
+          {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin text-white" /> : "खोजें (Search)"}
         </button>
       </form>
 
@@ -127,22 +127,22 @@ export default function DrugLookupPanel({ onApplyDrug }: DrugLookupPanelProps) {
       {/* Loading state indicator */}
       {loading && (
         <div className="p-12 text-center space-y-3" id="lookup-loading-spinner">
-          <Loader2 className="w-8 h-8 animate-spin text-[#4F6D6D] mx-auto" />
-          <p className="text-xs text-[#4F6D6D] font-bold uppercase tracking-wider animate-pulse">Searching Google & Verifying Salt Info...</p>
-          <p className="text-[11px] text-[#8A8E8C]">Consulting medical sources with real-time web references.</p>
+          <Loader2 className="w-8 h-8 animate-spin text-natural-primary mx-auto" />
+          <p className="text-xs text-natural-primary font-bold uppercase tracking-wider animate-pulse">गूगल पर दवा की जानकारी जांची जा रही है...</p>
+          <p className="text-[11px] text-natural-muted">Google Grounding: Consulting verified medical sources in real-time.</p>
         </div>
       )}
 
       {/* Grounded Drug Details Result Card */}
       {result && (
-        <div className="border border-[#E8E4D9] rounded-2xl overflow-hidden shadow-2xs bg-[#F9F8F4] p-5 space-y-5 animate-fadeIn" id="lookup-result-card">
-          <div className="flex flex-col sm:flex-row justify-between items-start gap-4 pb-4 border-b border-[#E8E4D9]/60">
+        <div className="border border-natural-border rounded-2xl overflow-hidden shadow-2xs bg-natural-light/30 p-5 space-y-5 animate-fadeIn" id="lookup-result-card">
+          <div className="flex flex-col sm:flex-row justify-between items-start gap-4 pb-4 border-b border-natural-border/60">
             <div>
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#E8EEDC] border border-[#4F6D6D]/10 rounded-full text-[#4F6D6D] text-[10px] font-bold uppercase tracking-wider mb-2">
-                <Sparkles className="w-3 h-3 text-[#4F6D6D]" /> Live Search Grounded
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-natural-accent border border-natural-accent-border rounded-full text-natural-primary text-[10px] font-bold uppercase tracking-wider mb-2">
+                <Sparkles className="w-3 h-3 text-natural-primary" /> Live Search Grounded
               </span>
-              <h3 className="text-md font-extrabold text-[#2D3332] font-display">{result.brand_name}</h3>
-              <p className="text-xs text-[#555E5C] font-semibold mt-0.5">Generic salt: <span className="font-mono text-[#4F6D6D]">{result.generic_salts}</span></p>
+              <h3 className="text-md font-extrabold text-natural-text font-display">{result.brand_name}</h3>
+              <p className="text-xs text-natural-muted font-semibold mt-0.5">जेनेरिक सॉल्ट (Generic salt): <span className="font-mono text-natural-primary font-bold">{result.generic_salts}</span></p>
             </div>
             
             {/* Quick Actions: Load into checker slots */}
@@ -150,20 +150,20 @@ export default function DrugLookupPanel({ onApplyDrug }: DrugLookupPanelProps) {
               <button
                 type="button"
                 onClick={() => handleApplyToSlot(result.generic_salts || result.brand_name, "A")}
-                className="px-3 py-1.5 bg-[#4F6D6D] text-white text-[10px] font-bold rounded-lg hover:bg-opacity-95 transition-all shadow-3xs flex items-center gap-1"
+                className="px-3 py-1.5 bg-natural-primary text-white text-[10px] font-bold rounded-lg hover:bg-natural-primary-hover transition-all shadow-3xs flex items-center gap-1 cursor-pointer"
                 title="Apply as Medicine 1 above"
               >
                 {copiedSlot === "A" ? <Check className="w-3 h-3 text-white" /> : <ArrowUpRight className="w-3 h-3 text-white" />}
-                Apply to Medicine 1
+                दवा 1 में जोड़ें (Add to Med 1)
               </button>
               <button
                 type="button"
                 onClick={() => handleApplyToSlot(result.generic_salts || result.brand_name, "B")}
-                className="px-3 py-1.5 bg-[#2D3332] text-white text-[10px] font-bold rounded-lg hover:bg-opacity-95 transition-all shadow-3xs flex items-center gap-1"
+                className="px-3 py-1.5 bg-natural-text text-white text-[10px] font-bold rounded-lg hover:bg-opacity-90 transition-all shadow-3xs flex items-center gap-1 cursor-pointer"
                 title="Apply as Medicine 2 above"
               >
                 {copiedSlot === "B" ? <Check className="w-3 h-3 text-white" /> : <ArrowUpRight className="w-3 h-3 text-white" />}
-                Apply to Medicine 2
+                दवा 2 में जोड़ें (Add to Med 2)
               </button>
             </div>
           </div>
@@ -171,27 +171,27 @@ export default function DrugLookupPanel({ onApplyDrug }: DrugLookupPanelProps) {
           <div className="grid sm:grid-cols-2 gap-5 text-xs">
             {/* Common Uses Section */}
             <div className="space-y-1.5">
-              <h4 className="font-bold text-[#2D3332] uppercase tracking-wider flex items-center gap-1.5">
-                <Info className="w-3.5 h-3.5 text-[#4F6D6D]" /> Medicine Kis Kaam Aati Hai?
+              <h4 className="font-bold text-natural-text uppercase tracking-wider flex items-center gap-1.5 font-display">
+                <Info className="w-3.5 h-3.5 text-natural-primary" /> दवा किस काम आती है? (Usage)
               </h4>
-              <p className="text-[#555E5C] leading-relaxed bg-white p-3 rounded-xl border border-[#E8E4D9]/40">{result.common_uses_hinglish}</p>
+              <p className="text-natural-muted leading-relaxed bg-white p-3 rounded-xl border border-natural-border">{result.common_uses_hinglish}</p>
             </div>
 
             {/* Dosages Guide */}
             <div className="space-y-1.5">
-              <h4 className="font-bold text-[#2D3332] uppercase tracking-wider flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#4F6D6D]" /> Standard Timing / Dosage
+              <h4 className="font-bold text-natural-text uppercase tracking-wider flex items-center gap-1.5 font-display">
+                <Calendar className="w-3.5 h-3.5 text-natural-primary" /> खुराक और समय (Dosage & Timing)
               </h4>
-              <p className="text-[#555E5C] leading-relaxed bg-white p-3 rounded-xl border border-[#E8E4D9]/40">{result.standard_dosage_info}</p>
+              <p className="text-natural-muted leading-relaxed bg-white p-3 rounded-xl border border-natural-border">{result.standard_dosage_info}</p>
             </div>
           </div>
 
           {/* Side Effects / Critical Warning */}
           <div className="space-y-1.5 text-xs">
-            <h4 className="font-bold text-amber-800 uppercase tracking-wider flex items-center gap-1.5">
-              <AlertTriangle className="w-3.5 h-3.5 text-amber-600" /> Side Effects & Cautions (Nuksaan / Saavdhani)
+            <h4 className="font-bold text-natural-gold uppercase tracking-wider flex items-center gap-1.5 font-display">
+              <AlertTriangle className="w-3.5 h-3.5 text-natural-gold" /> नुकसान और सावधानियां (Warnings & Side Effects)
             </h4>
-            <div className="p-3 bg-amber-50 border border-amber-200/60 rounded-xl text-amber-900 leading-relaxed">
+            <div className="p-3 bg-natural-gold-light border border-natural-gold/20 rounded-xl text-natural-gold leading-relaxed font-medium">
               {result.critical_warnings_hinglish}
             </div>
           </div>
@@ -199,10 +199,10 @@ export default function DrugLookupPanel({ onApplyDrug }: DrugLookupPanelProps) {
           {/* Quick Caregiver Tips */}
           {result.quick_tips && result.quick_tips.length > 0 && (
             <div className="space-y-1.5 text-xs">
-              <h4 className="font-bold text-[#2D3332] uppercase tracking-wider">
-                💡 Caregiver Tips (Bado ki dekhbhaal ke liye)
+              <h4 className="font-bold text-natural-text uppercase tracking-wider font-display">
+                💡 देखभालकर्ता के लिए आवश्यक टिप्स (Caregiver Tips)
               </h4>
-              <ul className="list-disc pl-5 space-y-1 text-[#555E5C]">
+              <ul className="list-disc pl-5 space-y-1 text-natural-muted">
                 {result.quick_tips.map((tip, idx) => (
                   <li key={idx} className="leading-relaxed">{tip}</li>
                 ))}
@@ -212,8 +212,8 @@ export default function DrugLookupPanel({ onApplyDrug }: DrugLookupPanelProps) {
 
           {/* Citation sources */}
           {result.citations && result.citations.length > 0 && (
-            <div className="pt-3 border-t border-[#E8E4D9]/60 text-xs">
-              <span className="font-bold text-[#8A8E8C] uppercase tracking-widest text-[9px] block mb-2">Verified Google Grounding Sources:</span>
+            <div className="pt-3 border-t border-natural-border text-xs">
+              <span className="font-bold text-natural-muted uppercase tracking-widest text-[9px] block mb-2">सत्यापित गूगल संदर्भ (Grounding Sources):</span>
               <div className="flex flex-wrap gap-2">
                 {result.citations.map((cite, index) => (
                   <a
@@ -221,7 +221,7 @@ export default function DrugLookupPanel({ onApplyDrug }: DrugLookupPanelProps) {
                     href={cite.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-white border border-[#E8E4D9] text-[#4F6D6D] hover:text-[#2D3332] hover:border-[#4F6D6D]/30 transition-all text-[11px] rounded-lg shadow-3xs"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-white border border-natural-border text-natural-primary hover:text-natural-text hover:border-natural-primary/30 transition-all text-[11px] rounded-lg shadow-3xs"
                     title={cite.title}
                   >
                     <span className="truncate max-w-[150px] font-semibold">{cite.title}</span>
